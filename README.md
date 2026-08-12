@@ -20,6 +20,83 @@ suggested Node/TS one — see [Why Django](#why-django) below for why.
 | 10 | Use of AI | [docs/07-ai-usage-disclosure.md](docs/07-ai-usage-disclosure.md) |
 | — | This README (how to run) | you're reading it |
 
+The table above maps to the assignment's Section 9 checklist. Section by section, here's exactly
+where every individual question the assignment actually asks gets answered:
+
+### Section 2 — Take Ownership of the Requirement
+
+All of this is in [docs/01-jira-breakdown.md](docs/01-jira-breakdown.md):
+- **Epic** — "Epic: CS-100"
+- **Stories/tasks** — CS-101 through CS-111
+- **Subtasks** — the "Subtasks" line inside each ticket that has one
+- **Dependencies** — the dependency graph near the top, plus each ticket's own "depends on" framing
+- **Acceptance criteria** — the "Acceptance criteria" section in every ticket
+- **Technical tasks** — the tickets explicitly typed "Technical task" (CS-101, CS-103, CS-107,
+  CS-110, CS-111)
+- **Testing requirements** — the "Testing" line in every ticket
+- **Deployment/rollout considerations** — CS-111 ("Rollout")
+
+### Section 3 — Architecture
+
+All of this is in [docs/02-architecture.md](docs/02-architecture.md):
+- **Backend** (API design, data model, AI/LLM integration, background processing,
+  retry/failure strategy, WebSocket/event handling, auth & authz, audit history,
+  observability/logging) — each is its own subheading under "Backend," in that order
+- **Web Agent Panel** (status, AI summary, editing, approval, failure states, real-time updates) —
+  the "Web Agent Panel" section
+- **Mobile App** — the "Mobile App" section
+- **AI Layer** (what's sent to the LLM, expected structured output, validation, prompt/version
+  management, hallucination mitigation, sensitive-data handling, invalid-output handling) — each is
+  its own subheading under "AI Layer," in that order
+
+### Section 4 — AI-Orchestrated Development
+
+Both in [docs/03-ai-orchestration.md](docs/03-ai-orchestration.md):
+- **Example workflow** — "Pipeline"
+- **Two example agent prompts**, each showing control over scope, architecture, conventions,
+  file/module boundaries, testing, error handling, security, and Definition of Done — "Example 1 —
+  CS-102" and "Example 2 — CS-106"
+
+### Section 5 — Implement One Vertical Slice
+
+The code itself, not a doc:
+- **Accept/retrieve conversation content** — `conversations/views.py::SummaryView`
+- **Send to an LLM abstraction** — `conversations/ai/client.py` (`LLMClient`)
+- **Structured output** — `conversations/ai/schemas.py` (`SummaryOutput`)
+- **Validate the response** — `conversations/ai/schemas.py::parse_summary_output`
+- **Store the result** — `conversations/ai/service.py::generate_summary_for_conversation`
+- **Handle AI failure gracefully** — same function, the retry-then-fail-gracefully path
+- **Automated tests** — `conversations/tests/` (15 tests)
+
+### Section 6 — Review the AI
+
+All in [docs/04-code-review.md](docs/04-code-review.md):
+- **The review itself**, across every category the assignment lists — "Findings"
+- **What I'd ask the agent to change** — "What I'd ask the AI agent to change"
+- **The rewrite** — "The corrected implementation" (points at this repo's actual code rather than
+  patching the snippet — the doc explains why)
+
+### Section 7 — Human vs AI Responsibility
+
+[docs/05-human-vs-ai.md](docs/05-human-vs-ai.md) — one table covering every item the assignment
+lists (architecture, Jira task creation, coding, DB migrations, testing, PR review, refactoring,
+production deployment, infrastructure, security-sensitive changes, incident response), plus a
+closing section on the general principle behind the split.
+
+### Section 8 — Handling Multiple AI Agents
+
+[docs/06-multi-agent-coordination.md](docs/06-multi-agent-coordination.md) — sections 1 through 6
+work through the mechanism, and "Failure mode → mitigation, at a glance" at the bottom maps each
+specific problem the assignment names (two agents on the same file, conflicting architecture,
+duplicated work, broken interfaces, low-quality PRs, unrelated-code changes, tests that pass alone
+but fail integrated) straight to the section that addresses it.
+
+### Section 10 — Use of AI
+
+[docs/07-ai-usage-disclosure.md](docs/07-ai-usage-disclosure.md) — each question gets its own
+heading: which tools, what got delegated, what I decided myself, and a real example of the AI
+getting something wrong plus how it was caught and fixed.
+
 ## Why Django
 
 The assignment's preferred stack is Node.js/TypeScript, but it explicitly says an equivalent stack
